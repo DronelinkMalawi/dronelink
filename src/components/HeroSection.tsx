@@ -3,24 +3,14 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Play,
-  Camera,
-  MapPin,
-  Leaf,
-  BarChart3,
-  Check,
-  Signal,
   Radar,
-  SatelliteDish,
+  ShieldCheck,
+  LockKeyhole,
+  Database,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSiteSettings } from '@/contexts/SiteSettingsContext';
-
-const capabilities = [
-  { icon: Camera, label: 'Aerial Imagery' },
-  { icon: MapPin, label: 'GIS Mapping' },
-  { icon: Leaf, label: 'Precision Agriculture' },
-  { icon: BarChart3, label: 'Data Analytics' },
-];
+import heroDrone from '@/assets/hero-drone.jpg';
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -40,12 +30,10 @@ const HeroSection = () => {
       className="relative min-h-screen flex items-center overflow-hidden bg-slate-950 pt-20"
       aria-label="Hero"
     >
-      {/* Image-free ambient background: gradient mesh + subtle grid */}
+      {/* Ambient background */}
       <div className="absolute inset-0" aria-hidden>
         <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_80%_-10%,rgba(14,165,233,0.18),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(80%_80%_at_0%_110%,rgba(34,211,238,0.12),transparent_60%)]" />
-        <div className="absolute -top-32 -right-24 w-[36rem] h-[36rem] rounded-full bg-cyan-500/10 blur-[140px]" />
-        <div className="absolute bottom-0 -left-32 w-[32rem] h-[32rem] rounded-full bg-blue-600/10 blur-[140px]" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 py-20 items-center">
@@ -81,6 +69,14 @@ const HeroSection = () => {
           >
             {settings.hero_subtitle}
           </p>
+          <a
+            href="#security"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-200 transition-colors hover:text-white"
+          >
+            <ShieldCheck className="h-4 w-4" aria-hidden />
+            Security and privacy are part of the brief
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </a>
 
           <div
             className={`mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 transition-all duration-700 delay-300 ease-out ${
@@ -118,81 +114,50 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Visual column — image-free data panel */}
+        {/* Real mission imagery with security details grounded in the application */}
         <div
           className={`lg:col-span-6 transition-all duration-700 delay-300 ease-out ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="relative rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur-sm p-7 sm:p-9 shadow-2xl shadow-cyan-500/5">
-            {/* Header row */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-6">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.28em] text-slate-400">Live Mission</p>
-                <h3 className="mt-1 text-2xl font-bold text-white tracking-tight">Spatial intelligence, delivered</h3>
-              </div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 px-3 py-1.5 text-[11px] font-medium text-cyan-300">
-                <SatelliteDish className="w-3.5 h-3.5" aria-hidden />
-                {settings.company_name}
-              </span>
-            </div>
-
-            {/* Capability checklist */}
-            <ul className="pt-6 space-y-4">
-              {capabilities.map((cap, i) => {
-                const Icon = cap.icon;
-                const widths = ['48%', '70%', '58%', '82%'];
-                return (
-                  <li key={cap.label} className="flex items-center justify-between gap-6">
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-10 h-10 shrink-0 rounded-xl bg-cyan-500/15 border border-cyan-400/20 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-cyan-300" aria-hidden />
-                      </div>
-                      <span className="text-sm font-medium text-white">{cap.label}</span>
-                    </div>
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-sky-400"
-                        style={{ width: widths[i] }}
-                      />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Metrics row */}
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
-              <div className="rounded-2xl bg-slate-950/50 border border-white/10 p-4">
-                <p className="text-xs text-slate-400 uppercase tracking-wider">Accuracy</p>
-                <p className="mt-1 text-2xl font-bold text-white">±1<span className="text-cyan-400">cm</span></p>
-              </div>
-              <div className="rounded-2xl bg-slate-950/50 border border-white/10 p-4">
-                <p className="text-xs text-slate-400 uppercase tracking-wider">Turnaround</p>
-                <p className="mt-1 text-2xl font-bold text-white">24h</p>
-              </div>
-              <div className="rounded-2xl bg-slate-950/50 border border-white/10 p-4">
-                <p className="text-xs text-slate-400 uppercase tracking-wider">Compliance</p>
-                <p className="mt-1 text-2xl font-bold text-white flex items-center gap-2">
-                  <Check className="w-5 h-5 text-cyan-400" aria-hidden />
-                  Full
-                </p>
-              </div>
-            </div>
-
-            {/* Status strip */}
-            <div className="mt-6 flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/40 px-5 py-4">
-              <div className="flex items-center gap-3">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400" />
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-2xl shadow-black/30">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10]">
+              <img
+                src={heroDrone}
+                alt="Drone surveying farmland at sunset"
+                className="absolute inset-0 h-full w-full object-cover"
+                fetchPriority="high"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/15 to-slate-950/10" />
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-5 sm:p-7">
+                <span className="inline-flex items-center gap-2 border border-white/20 bg-slate-950/55 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                  <ShieldCheck className="h-4 w-4 text-cyan-300" aria-hidden />
+                  Security matters
                 </span>
-                <span className="text-sm text-slate-200">All systems operational</span>
+                <span className="text-xs font-medium uppercase tracking-wider text-white/80">{settings.company_name}</span>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
-                <Signal className="w-4 h-4 text-cyan-400" aria-hidden />
-                Malawi coverage
-              </span>
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">From flight planning to delivery</p>
+                <h2 className="mt-2 max-w-lg text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                  Good data starts with responsible operations.
+                </h2>
+              </div>
+            </div>
+            <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+              <div className="flex items-start gap-3">
+                <LockKeyhole className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden />
+                <div>
+                  <p className="text-sm font-semibold text-white">Verified admin access</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">Protected sessions are checked against the authentication server.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Database className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden />
+                <div>
+                  <p className="text-sm font-semibold text-white">Database access rules</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">Public site settings are limited by row-level security policies.</p>
+                </div>
+              </div>
             </div>
           </div>
       </div>

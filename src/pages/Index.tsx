@@ -9,12 +9,14 @@ import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import PartnersSection from '@/components/PartnersSection';
 import ImpactGallery from '@/components/ImpactGallery';
+import SecuritySection from '@/components/SecuritySection';
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-slate-950">
       <Navbar />
       <HeroSection />
+      <SecuritySection />
 
       {/* Who we are */}
       <div id="about">

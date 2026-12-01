@@ -28,6 +28,7 @@ const Navbar = () => {
   const navItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/#about' },
+    { name: 'Security', href: '/#security' },
     { name: 'Services', href: '/#services' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Contact', href: '/#contact' },
