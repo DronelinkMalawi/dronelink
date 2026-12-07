@@ -22,7 +22,7 @@ INSERT INTO site_settings (key, value, description, type, category, is_public) V
   ('hero_cta_secondary', 'Watch Demo', 'Secondary hero button text', 'string', 'general', true),
 
   -- Stats
-  ('stat_1_value', '500+', 'Stat 1 value', 'string', 'general', true),
+  
   ('stat_1_label', 'Projects delivered', 'Stat 1 label', 'string', 'general', true),
   ('stat_2_value', '99.8%', 'Stat 2 value', 'string', 'general', true),
   ('stat_2_label', 'Data accuracy', 'Stat 2 label', 'string', 'general', true),
