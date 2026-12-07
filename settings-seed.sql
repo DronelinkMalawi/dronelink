@@ -39,7 +39,6 @@ INSERT INTO site_settings (key, value, description, type, category, is_public) V
 
   -- Social media
   ('social_facebook', '', 'Facebook profile URL', 'string', 'social', true),
-  ('social_twitter', '', 'Twitter profile URL', 'string', 'social', true),
   ('social_linkedin', '', 'LinkedIn profile URL', 'string', 'social', true),
   ('social_instagram', '', 'Instagram profile URL', 'string', 'social', true)
 ON CONFLICT (key) DO NOTHING;
